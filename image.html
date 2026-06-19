@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JQuery Slider</title>
+
+    <link rel="stylesheet" href="image.css">
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <script>
+        'use strict';
+
+        $(function(){
+
+            var width ;
+            var animatedSpeed = 2000;
+            var pause = 3000;
+            var currentSlide = 1;
+
+            var $slider = $('#slider');
+            width = $slider.width();
+            var $slideContainer = $('.slides', $slider);
+            var $slides = $('.slides li', $slider);
+
+            var interval;
+
+function startSlider() {
+    interval = setInterval(function() {
+
+        width = $slider.width();
+
+        $slideContainer.animate({
+            'margin-left': '-=' + width
+        }, animatedSpeed, function() {
+
+            currentSlide++;
+
+            if (currentSlide > $slides.length - 1) {
+                currentSlide = 1;
+                $slideContainer.css('margin-left', 0);
+            }
+
+        });
+
+    }, pause);
+}
+
+            function pauseSlider(){
+                clearInterval(interval);
+            }
+
+            $slideContainer
+                .on('mouseenter', pauseSlider)
+                .on('mouseleave', startSlider);
+
+            startSlider();
+
+        });
+    </script>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header">
+            <h1>JQUERY BASIC SLIDER</h1>
+        </div>
+
+        <div id="slider">
+            <ul class="slides">
+                <li class="slide1">Leaves</li>
+                <li class="slide2">views</li>
+                <li class="slide3">Droplets</li>
+                <li class="slide4">Walks</li>
+                <li class="slide5">Hot air </li>
+            </ul>
+        </div>
+    </div>
+
+</body>
+</html>
